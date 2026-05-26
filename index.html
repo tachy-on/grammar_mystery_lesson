@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Lesson: Past Perfect vs. Past Perfect Progressive</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="mode-slideshow"> <!-- Default body mode: mode-slideshow, mode-prep, mode-handout -->
+    <!-- Top Navigation Bar (Hidden during printing) -->
+    <header class="no-print" id="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="badge">B2/C1 English</span>
+                <h1>Past Perfect Contrast</h1>
+            </div>
+            <nav class="nav-tabs" role="tablist">
+                <button class="nav-tab active" id="tab-slideshow" role="tab" aria-selected="true" aria-controls="slideshow-view">
+                    Class Slideshow
+                </button>
+                <button class="nav-tab" id="tab-prep" role="tab" aria-selected="false" aria-controls="prep-view">
+                    Teacher Prep Notes
+                </button>
+                <button class="nav-tab" id="tab-handout" role="tab" aria-selected="false" aria-controls="handout-view">
+                    Student Handout
+                </button>
+            </nav>
+            <div class="header-actions" style="display: flex; gap: 10px;">
+                <a href="game.html" target="_blank" class="btn btn-secondary btn-game" style="text-decoration:none; display:inline-flex; align-items:center; gap:8px; background-color:#e11d48; color:#ffffff; border-color:#e11d48; font-weight:600;">
+                    🕵️‍♂️ Play Detective Game
+                </a>
+                <button class="btn btn-secondary btn-print" id="btn-print-handout">
+                    <svg class="icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    Print Handout (PDF)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="content-container">
+        
+        <!-- PRESENTATION VIEW (Wrapper that handles Slideshow / Teacher Prep layout) -->
+        <div id="presentation-container">
+            
+            <!-- Slideshow Controls (Only visible in Slideshow Mode) -->
+            <div class="slideshow-controls no-print" id="slides-navbar">
+                <button class="btn btn-secondary btn-nav" id="btn-prev-slide" aria-label="Previous Slide">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Back
+                </button>
+                <div class="slide-indicators" id="indicators-list">
+                    <span class="dot active" data-slide="0"></span>
+                    <span class="dot" data-slide="1"></span>
+                    <span class="dot" data-slide="2"></span>
+                    <span class="dot" data-slide="3"></span>
+                    <span class="dot" data-slide="4"></span>
+                </div>
+                <button class="btn btn-primary btn-nav" id="btn-next-slide" aria-label="Next Slide">
+                    Next
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </div>
+
+            <!-- Slides Deck -->
+            <div class="slides-deck" id="slides-deck-wrapper">
+                
+                <!-- SLIDE 1: Lesson Roadmap -->
+                <div class="slide-block" id="slide-block-0" data-slide-index="0">
+                    <div class="card slide-card">
+                        <div class="slide-header">
+                            <span class="slide-label">Upper-Intermediate Lesson Plan</span>
+                            <h2>Mastering the Narrative Past</h2>
+                            <p class="subtitle">Contrasting completed results with continuous activity in the past.</p>
+                        </div>
+                        <div class="slide-body">
+                            <div class="roadmap-grid">
+                                <div class="roadmap-box completed">
+                                    <div class="rm-num">10m</div>
+                                    <h4>Warm-Up Context</h4>
+                                    <p>Investigate Detective Sterling's crime scene observations.</p>
+                                </div>
+                                <div class="roadmap-box active">
+                                    <div class="rm-num">15m</div>
+                                    <h4>Grammar Presentation</h4>
+                                    <p>Animate timelines to contrast completion vs. duration.</p>
+                                </div>
+                                <div class="roadmap-box">
+                                    <div class="rm-num">15m</div>
+                                    <h4>Controlled Practice</h4>
+                                    <p>Test grammar skills with interactive evidence sentences.</p>
+                                </div>
+                                <div class="roadmap-box">
+                                    <div class="rm-num">20m</div>
+                                    <h4>Spoken Production</h4>
+                                    <p>Conduct suspect alibi interviews under a timer.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Teacher Delivery Commentary (Only visible in Teacher Prep View) -->
+                    <aside class="teacher-notes no-print">
+                        <div class="teacher-notes-header">
+                            <span class="notes-badge">TEACHER PREP WORKSPACE</span>
+                            <h4>Phase 1: Lesson Intro (Suggested: 5-10 min)</h4>
+                        </div>
+                        <div class="teacher-notes-body">
+                            <p><strong>Objective:</strong> Hook students, outline the 60-minute lesson, and set expectations.</p>
+                            <h5>Pedagogical Tips:</h5>
+                            <ul>
+                                <li>Explain that upper-intermediate students usually know past tenses individually, but often struggle to contrast them naturally in narratives.</li>
+                                <li>Emphasize that the entire lesson centers on a single "Detective Mystery Theme" which helps contextualize the grammar.</li>
+                                <li>Instruct students to turn to **Section 1** on their physical handouts.</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- SLIDE 2: Warm-Up Case File -->
+                <div class="slide-block" id="slide-block-1" data-slide-index="1">
+                    <div class="card slide-card">
+                        <div class="slide-header">
+                            <span class="slide-label">Phase 1: Warm-Up (10 min)</span>
+                            <h2>The Case of Detective Sterling</h2>
+                        </div>
+                        <div class="slide-body">
+                            <p class="slide-text">Read the crime report details below. Pay attention to the state of the scene when the detective arrived.</p>
+                            <div class="mystery-box">
+                                <div class="mystery-badge">CRIME SCENE REPORT</div>
+                                <p class="mystery-context">
+                                    "Last night at <strong>9:00 PM</strong>, a security alarm went off at the Sterling Mansion. Detective Sterling arrived immediately to investigate the crime scene. Here is what he observed..."
+                                </p>
+                                <ul class="mystery-bullets">
+                                    <li>The heavy steel safe was wide open and completely empty.</li>
+                                    <li>The floor near the safe was covered in wet mud.</li>
+                                    <li>A half-empty cup of tea on the desk was still steaming.</li>
+                                    <li>The butler was fast asleep in the hallway chair.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="teacher-notes no-print">
+                        <div class="teacher-notes-header">
+                            <span class="notes-badge">TEACHER PREP WORKSPACE</span>
+                            <h4>Phase 1: Crime Scene Context (Suggested: 10 min)</h4>
+                        </div>
+                        <div class="teacher-notes-body">
+                            <p><strong>Objective:</strong> Build interest and elicit target tenses from context clues.</p>
+                            <h5>Delivery Steps:</h5>
+                            <ol>
+                                <li>Read the crime report scene with a dramatic, mysterious tone.</li>
+                                <li>Ask the class: <em>"Did the thief steal the diamond before or after 9:00 PM?"</em> (Before). Ask: <em>"How do we know?"</em> (Because the safe was already empty when he arrived).</li>
+                                <li>Ask: <em>"Why was the floor muddy? Was it raining at exactly 9:00 PM?"</em> (Not necessarily, but it had been raining before).</li>
+                                <li>Elicit sentences: Have students match these clues to actions on **Section 1 of their handouts**.</li>
+                            </ol>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- SLIDE 3: Visual Grammar Timelines -->
+                <div class="slide-block" id="slide-block-2" data-slide-index="2">
+                    <div class="card slide-card">
+                        <div class="slide-header">
+                            <span class="slide-label">Phase 2: Visual Explanation (15 min)</span>
+                            <h2>Interactive Grammar Timeline</h2>
+                            <p class="section-desc">Toggle the tabs to contrast the two timelines before the 9:00 PM reference point.</p>
+                        </div>
+                        <div class="slide-body">
+                            <div class="timeline-tabs">
+                                <button class="timeline-btn active" id="btn-timeline-simple" data-target="simple">
+                                    Past Perfect Simple
+                                </button>
+                                <button class="timeline-btn" id="btn-timeline-progressive" data-target="progressive">
+                                    Past Perfect Progressive
+                                </button>
+                            </div>
+
+                            <div class="timeline-visualizer-container">
+                                <svg class="timeline-svg" viewBox="0 0 800 240" id="interactive-timeline">
+                                    <!-- Background Axis -->
+                                    <line x1="50" y1="120" x2="750" y2="120" stroke="#475569" stroke-width="3" stroke-dasharray="8 4" />
+                                    <polygon points="755,120 740,110 740,130" fill="#475569" />
+                                    <text x="740" y="150" fill="#94a3b8" font-size="12" font-weight="600">FUTURE</text>
+                                    
+                                    <!-- Key Event: Present Reference Point -->
+                                    <line x1="650" y1="70" x2="650" y2="170" stroke="#64748b" stroke-width="2" />
+                                    <circle cx="650" cy="120" r="6" fill="#64748b" />
+                                    <text x="650" y="55" text-anchor="middle" fill="#64748b" font-size="12" font-weight="600">NOW</text>
+
+                                    <!-- Key Event: Past Reference Point (9:00 PM) -->
+                                    <line x1="500" y1="50" x2="500" y2="190" stroke="#f43f5e" stroke-width="3" />
+                                    <circle cx="500" cy="120" r="10" fill="#f43f5e" />
+                                    <text x="500" y="35" text-anchor="middle" fill="#f43f5e" font-size="14" font-weight="700">9:00 PM</text>
+                                    <text x="500" y="210" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="600">Sterling Arrives / Alarm Rings</text>
+
+                                    <!-- Past Perfect Simple Representation -->
+                                    <g class="timeline-graphic-group" id="group-simple">
+                                        <circle cx="280" cy="120" r="14" fill="#6366f1" opacity="0.9" class="pulse-animation" />
+                                        <text x="280" y="125" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">X</text>
+                                        <text x="280" y="165" text-anchor="middle" fill="#818cf8" font-size="12" font-weight="600">The thief stole the diamond</text>
+                                        <text x="280" y="180" text-anchor="middle" fill="#64748b" font-size="10">(Completed Action)</text>
+                                        <path d="M 295 120 C 370 120, 420 120, 480 120" fill="none" stroke="#6366f1" stroke-dasharray="4 4" stroke-width="2" />
+                                        <polygon points="485,120 475,115 475,125" fill="#6366f1" />
+                                    </g>
+
+                                    <!-- Past Perfect Progressive Representation -->
+                                    <g class="timeline-graphic-group hidden" id="group-progressive">
+                                        <path d="M 180 120 Q 210 90, 240 120 T 300 120 T 360 120 T 420 120 T 480 120" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" class="draw-animation" />
+                                        <rect x="170" y="145" width="310" height="30" fill="rgba(16, 185, 129, 0.1)" rx="6" />
+                                        <text x="325" y="164" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">The thief had been trying to open the safe</text>
+                                        <text x="325" y="195" text-anchor="middle" fill="#64748b" font-size="10">(Ongoing duration / Cause of mud & steaming tea)</text>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <div class="timeline-explanation-panel">
+                                <div class="info-box info-simple" id="info-simple-card">
+                                    <div class="info-header">
+                                        <span class="formula">had + Past Participle (V3)</span>
+                                        <h4>Past Perfect Simple</h4>
+                                    </div>
+                                    <p class="example-sentence">"When Sterling arrived, the thief <strong>had stolen</strong> the diamond."</p>
+                                    <ul class="grammar-rules-list">
+                                        <li><strong>Focus:</strong> A completed action in the past before another past action.</li>
+                                        <li><strong>Emphasis:</strong> The final result (the diamond was gone at 9:00 PM).</li>
+                                    </ul>
+                                </div>
+
+                                <div class="info-box info-progressive hidden" id="info-progressive-card">
+                                    <div class="info-header">
+                                        <span class="formula">had + been + Verb-ing</span>
+                                        <h4>Past Perfect Progressive</h4>
+                                    </div>
+                                    <p class="example-sentence">"When Sterling arrived, the thief <strong>had been trying</strong> to crack the safe."</p>
+                                    <ul class="grammar-rules-list">
+                                        <li><strong>Focus:</strong> The duration of an ongoing action up to a past point.</li>
+                                        <li><strong>Emphasis:</strong> The continuous activity and its visible effect (steaming tea, mud).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="teacher-notes no-print">
+                        <div class="teacher-notes-header">
+                            <span class="notes-badge">TEACHER PREP WORKSPACE</span>
+                            <h4>Phase 2: Timeline Lecture (Suggested: 15 min)</h4>
+                        </div>
+                        <div class="teacher-notes-body">
+                            <p><strong>Objective:</strong> Clarify grammatical differences using visual mapping and contrastive analysis.</p>
+                            <h5>Key Teaching Points:</h5>
+                            <ul>
+                                <li>**Past Perfect Simple** answers: <em>"What happened first?"</em> and focus on **results** (V3 form).</li>
+                                <li>**Past Perfect Progressive** answers: <em>"How long?"</em> and focus on **ongoing processes** (V-ing form).</li>
+                                <li>Use the interactive buttons to toggle timelines. Highlight the discrete, completed "X" vs the continuous wavy line.</li>
+                                <li>**Concept Checking Questions (CCQs):**
+                                    <br><em>- "Had the thief finished stealing when the detective arrived?" (Yes - Simple)</em>
+                                    <br><em>- "Had the thief finished trying to open the safe when the alarm rang?" (No, it was interrupted by the alarm - Progressive)</em>
+                                </li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- SLIDE 4: Controlled Practice Quiz -->
+                <div class="slide-block" id="slide-block-3" data-slide-index="3">
+                    <div class="card slide-card" id="quiz-section">
+                        <div class="slide-header">
+                            <span class="slide-label">Phase 3: Controlled Practice (15 min)</span>
+                            <h2>Interactive Quiz: Crack the Case</h2>
+                            <div class="quiz-progress-bar">
+                                <div class="quiz-progress" id="quiz-progress-indicator" style="width: 12.5%;"></div>
+                            </div>
+                        </div>
+                        <div class="slide-body">
+                            <div id="quiz-question-container">
+                                <div class="question-header">
+                                    <span class="question-number" id="quiz-q-num">Question 1 of 8</span>
+                                    <span class="question-difficulty">Upper Intermediate</span>
+                                </div>
+                                <p class="question-text" id="quiz-q-text">
+                                    Detective Sterling walked into the library and noticed the fireplace. Someone <span class="quiz-blank" id="quiz-blank-word">_________</span> (burn) documents just minutes before he walked in because ash was still floating in the air.
+                                </p>
+                                
+                                <div class="quiz-options" id="quiz-options-group" role="radiogroup">
+                                    <button class="quiz-option-btn" role="radio" aria-checked="false" data-val="simple">
+                                        <span class="option-indicator">A</span>
+                                        <span class="option-text" id="opt-simple">had burned</span>
+                                    </button>
+                                    <button class="quiz-option-btn" role="radio" aria-checked="false" data-val="progressive">
+                                        <span class="option-indicator">B</span>
+                                        <span class="option-text" id="opt-progressive">had been burning</span>
+                                    </button>
+                                </div>
+
+                                <div class="quiz-actions">
+                                    <button class="btn btn-primary" id="btn-submit-answer" disabled>Check Answer</button>
+                                    <button class="btn btn-secondary hidden" id="btn-next-question">Next Question</button>
+                                </div>
+
+                                <!-- Feedback Overlay -->
+                                <div class="feedback-box hidden" id="quiz-feedback">
+                                    <div class="feedback-icon" id="feedback-icon-box">✓</div>
+                                    <div class="feedback-content">
+                                        <h5 id="feedback-title">Correct!</h5>
+                                        <p id="feedback-explanation">Explanation text...</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quiz Score Screen (Initially Hidden) -->
+                            <div class="score-screen hidden" id="quiz-score-screen">
+                                <div class="score-radial">
+                                    <svg class="score-svg" viewBox="0 0 36 36">
+                                        <path class="score-circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="score-circle-fill" id="score-circle-progress" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <text x="18" y="20.35" class="score-percent" id="score-percentage-text">0%</text>
+                                    </svg>
+                                </div>
+                                <h4>Quiz Completed!</h4>
+                                <p id="score-summary-text">You got 0 out of 8 correct.</p>
+                                <button class="btn btn-primary" id="btn-restart-quiz">Restart Quiz</button>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="teacher-notes no-print">
+                        <div class="teacher-notes-header">
+                            <span class="notes-badge">TEACHER PREP WORKSPACE</span>
+                            <h4>Phase 3: Interactive Practice (Suggested: 15 min)</h4>
+                        </div>
+                        <div class="teacher-notes-body">
+                            <p><strong>Objective:</strong> Provide scaffolded, controlled practice with grammar explanations.</p>
+                            <h5>Facilitation Tips:</h5>
+                            <ul>
+                                <li>Have students write their answers in **Section 3 of their handouts** before checking them on screen.</li>
+                                <li>Select individual students to read the sentence aloud and justify their choice.</li>
+                                <li>Press the check button to show the explanation. Focus on the core distinction: *Is it a continuous process with physical traces (progressive)* or *a finished, complete action (simple)*?</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- SLIDE 5: Speaking Activity Game -->
+                <div class="slide-block" id="slide-block-4" data-slide-index="4">
+                    <div class="card slide-card">
+                        <div class="slide-header">
+                            <span class="slide-label">Phase 4: Spoken Production (20 min)</span>
+                            <h2>The Alibi Interview Game</h2>
+                            <p class="section-desc">Detectives interview suspects. Suspects must use clues to form valid alibis.</p>
+                        </div>
+                        <div class="slide-body">
+                            <div class="speaking-layout">
+                                <!-- Scenario Cards -->
+                                <div class="speaking-prompts">
+                                    <div class="speaking-card-header">
+                                        <h4>Suspect Case Profiles</h4>
+                                        <button class="btn btn-mini" id="btn-random-scenario">
+                                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                                            Draw New Suspect
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="suspect-deck-container">
+                                        <div class="suspect-card" id="active-suspect-card">
+                                            <div class="suspect-card-identity">
+                                                <div class="suspect-avatar" id="suspect-avatar-icon">🕰️</div>
+                                                <div>
+                                                    <h4 id="suspect-name">Alistair Croft (The Butler)</h4>
+                                                    <span class="suspect-relationship" id="suspect-role">Relationship: Employee</span>
+                                                </div>
+                                            </div>
+                                            <div class="suspect-case-details">
+                                                <div class="detail-group">
+                                                    <strong>Past Reference Event:</strong>
+                                                    <span class="detail-value" id="suspect-reference">At 9:00 PM, the security alarm went off.</span>
+                                                </div>
+                                                <div class="detail-group">
+                                                    <strong>Continuous (Past Perfect Progressive):</strong>
+                                                    <ul class="clue-list" id="suspect-progressive-clues">
+                                                        <li>Polish the silver tea set (since 7:30 PM).</li>
+                                                        <li>Listen to classical music.</li>
+                                                    </ul>
+                                                </div>
+                                                <div class="detail-group">
+                                                    <strong>Completed (Past Perfect Simple):</strong>
+                                                    <ul class="clue-list" id="suspect-simple-clues">
+                                                        <li>Lock the front doors.</li>
+                                                        <li>Serve the master his tea.</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Classroom Activity Panel & Timer -->
+                                <div class="speaking-activity-panel">
+                                    <div class="instructions-box">
+                                        <h5>How to Play</h5>
+                                        <ol>
+                                            <li><strong>Detective:</strong> Ask: <em>"What had you been doing before the alarm rang?"</em></li>
+                                            <li><strong>Suspect:</strong> Answer using clues: <em>"I <strong>had been polishing</strong> the silver, but I <strong>had</strong> already <strong>locked</strong> the gates."</em></li>
+                                        </ol>
+                                        <div style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px; text-align: center;">
+                                            <a href="game.html" target="_blank" class="btn btn-primary" style="text-decoration:none; display:inline-flex; width:100%; justify-content:center; align-items:center; gap:8px; background-color:#e11d48; border-color:#e11d48; font-weight:600;">
+                                                🕵️‍♂️ Launch Solo Homework Game
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Timer -->
+                                    <div class="classroom-timer">
+                                        <div class="timer-display" id="timer-display-text">04:00</div>
+                                        <div class="timer-controls">
+                                            <button class="btn-timer" id="btn-timer-start">Start</button>
+                                            <button class="btn-timer" id="btn-timer-pause" disabled>Pause</button>
+                                            <button class="btn-timer" id="btn-timer-reset">Reset</button>
+                                        </div>
+                                        <div class="timer-duration-select">
+                                            <button class="btn-duration active" data-time="240">4 Min</button>
+                                            <button class="btn-duration" data-time="300">5 Min</button>
+                                            <button class="btn-duration" data-time="480">8 Min</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="teacher-notes no-print">
+                        <div class="teacher-notes-header">
+                            <span class="notes-badge">TEACHER PREP WORKSPACE</span>
+                            <h4>Phase 4: Spoken Production (Suggested: 20 min)</h4>
+                        </div>
+                        <div class="teacher-notes-body">
+                            <p><strong>Objective:</strong> Freely activate grammar targets in a communicative scenario.</p>
+                            <h5>Game Instructions:</h5>
+                            <ul>
+                                <li>Instruct students to work in pairs (A: Detective, B: Suspect).</li>
+                                <li>Select a suspect profile card on the board (Butler, Chef, Governess, Gardener, Guest).</li>
+                                <li>Start the 4-minute timer. Suspects must use the cues to defend themselves while detectives search for contradictions.</li>
+                                <li>Encourage students to note down their sentences on **Section 4 of their handouts**.</li>
+                                <li>**Error Correction:** Walk around, listen, and note recurring errors. Conduct a brief 3-minute group correction at the end of the timer.</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- STUDENT HANDOUT VIEW (Print & PDF ready) -->
+        <section id="handout-view" class="tab-content" role="tabpanel" aria-labelledby="tab-handout">
+            <div class="handout-page">
+                <!-- Header (Visible in print) -->
+                <div class="handout-header">
+                    <div class="handout-meta">
+                        <span>Name: ___________________________</span>
+                        <span>Date: ___________________________</span>
+                    </div>
+                    <h2>Class Worksheet: Past Perfect vs. Past Perfect Progressive</h2>
+                    <p class="handout-level">B2/C1 Upper-Intermediate Grammar &bull; Time: 60 minutes</p>
+                </div>
+
+                <!-- Crime Scene Context Box -->
+                <div class="handout-section">
+                    <h3>1. Case File Context: Detective Sterling's Arrival</h3>
+                    <p>Last night at <strong>9:00 PM</strong>, a security alarm went off at the Sterling Mansion. Detective Sterling arrived immediately and noted the following observations. Look at the clues and write down if the action was a <strong>completed result</strong> or an <strong>ongoing activity</strong> leading up to 9:00 PM.</p>
+                    
+                    <div class="handout-mystery-box">
+                        <div class="handout-clue">
+                            <strong>Clue A: The heavy safe was empty.</strong><br>
+                            Action: The thief stole the diamond before 9:00 PM. (This is a: <span class="blank-line" style="width: 150px;"></span>)
+                        </div>
+                        <div class="handout-clue">
+                            <strong>Clue B: The floor was covered in wet mud.</strong><br>
+                            Action: It rained for several hours. (This is a: <span class="blank-line" style="width: 150px;"></span>)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline and Explanations -->
+                <div class="handout-section page-break">
+                    <h3>2. Grammar Timelines & Rules</h3>
+                    
+                    <div class="handout-timeline-grid">
+                        <div class="handout-timeline-column">
+                            <h4>Past Perfect Simple</h4>
+                            <div class="handout-formula">had + Past Participle (V3)</div>
+                            <div class="handout-mini-timeline">
+                                <svg viewBox="0 0 300 80" width="100%" height="60">
+                                    <line x1="10" y1="40" x2="290" y2="40" stroke="#000" stroke-width="1.5" stroke-dasharray="4 2" />
+                                    <line x1="200" y1="20" x2="200" y2="60" stroke="#000" stroke-width="2" />
+                                    <text x="200" y="72" text-anchor="middle" font-size="10" font-weight="bold">9:00 PM</text>
+                                    
+                                    <circle cx="100" cy="40" r="6" fill="#000" />
+                                    <text x="100" y="30" text-anchor="middle" font-size="11" font-weight="bold">X</text>
+                                    <text x="100" y="55" text-anchor="middle" font-size="9">Stole diamond</text>
+                                </svg>
+                            </div>
+                            <p class="handout-desc"><strong>Example:</strong> "The thief <strong>had stolen</strong> the diamond."</p>
+                            <ul class="handout-list">
+                                <li>Focuses on a <strong>completed event</strong> before a point in the past.</li>
+                                <li>Highlights the <strong>final result</strong> or sequence of events.</li>
+                            </ul>
+                        </div>
+                        <div class="handout-timeline-column">
+                            <h4>Past Perfect Progressive</h4>
+                            <div class="handout-formula">had + been + Verb-ing</div>
+                            <div class="handout-mini-timeline">
+                                <svg viewBox="0 0 300 80" width="100%" height="60">
+                                    <line x1="10" y1="40" x2="290" y2="40" stroke="#000" stroke-width="1.5" stroke-dasharray="4 2" />
+                                    <line x1="200" y1="20" x2="200" y2="60" stroke="#000" stroke-width="2" />
+                                    <text x="200" y="72" text-anchor="middle" font-size="10" font-weight="bold">9:00 PM</text>
+                                    
+                                    <path d="M 40 40 Q 60 25, 80 40 T 120 40 T 160 40 T 200 40" fill="none" stroke="#000" stroke-width="2" />
+                                    <text x="120" y="55" text-anchor="middle" font-size="9">Been trying to open safe</text>
+                                </svg>
+                            </div>
+                            <p class="handout-desc"><strong>Example:</strong> "He <strong>had been trying</strong> to open the safe."</p>
+                            <ul class="handout-list">
+                                <li>Focuses on the <strong>duration</strong> of an action leading up to a past point.</li>
+                                <li>Highlights the <strong>ongoing activity</strong> or the cause of a past situation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Handout Practice Questions -->
+                <div class="handout-section page-break">
+                    <h3>3. Case Evidence Practice (Controlled Practice)</h3>
+                    <p>Complete the sentences using the verbs in brackets in either the <strong>Past Perfect Simple</strong> or the <strong>Past Perfect Progressive</strong>.</p>
+                    
+                    <ol class="handout-questions-list">
+                        <li>
+                            Detective Sterling walked into the library and noticed the fireplace. Someone <span class="blank-line" style="width: 180px;"></span> (burn) documents just minutes before he walked in because ash was still floating in the air.
+                        </li>
+                        <li>
+                            The detective checked the suspect's shoes and saw they were mud-splattered. The suspect <span class="blank-line" style="width: 180px;"></span> (run) through the muddy estate grounds.
+                        </li>
+                        <li>
+                            By the time Sterling arrived, the butler <span class="blank-line" style="width: 180px;"></span> (lock) all the ground-floor windows, except the one in the study.
+                        </li>
+                        <li>
+                            The maid was hyperventilating when the police arrived. She <span class="blank-line" style="width: 180px;"></span> (cry) because of the shock.
+                        </li>
+                        <li>
+                            Upon searching the dining room, Sterling found that the thief <span class="blank-line" style="width: 180px;"></span> (drink) the master's expensive brandy, as the glass was empty.
+                        </li>
+                        <li>
+                            The suspect's typewriter was still warm to the touch. He <span class="blank-line" style="width: 180px;"></span> (write) a letter just before the alarm went off.
+                        </li>
+                        <li>
+                            Although the cook claimed she was asleep, her apron was dirty. She <span class="blank-line" style="width: 180px;"></span> (prepare) food in the kitchen.
+                        </li>
+                        <li>
+                            Before the clock struck nine, the guard <span class="blank-line" style="width: 180px;"></span> (fall) asleep on duty.
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Handout Speaking Exercise -->
+                <div class="handout-section">
+                    <h3>4. Spoken Production: The Alibi Challenge</h3>
+                    <p><strong>Instructions:</strong> Work in pairs (Detective and Suspect). Use your case scenario details to conduct your interview. Suspects must defend their alibi using the target grammar structures.</p>
+                    
+                    <div class="handout-suspects-grid">
+                        <div class="handout-suspect-box">
+                            <strong>Suspect 1: The Chef (Chef Pierre)</strong>
+                            <ul>
+                                <li>Reference Event: Lights went out at 9:00 PM.</li>
+                                <li>Completed: Prepare the soup; wash the knives.</li>
+                                <li>Continuous: Bake the cake (since 7:00 PM); clean the grills.</li>
+                            </ul>
+                        </div>
+                        <div class="handout-suspect-box">
+                            <strong>Suspect 2: The Governess (Miss Higgins)</strong>
+                            <ul>
+                                <li>Reference Event: Lights went out at 9:00 PM.</li>
+                                <li>Completed: Put children to bed; read the diary entries.</li>
+                                <li>Continuous: Search for a lost key; walk in the gardens.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="handout-writing-space">
+                        <p><strong>Write your own alibi sentences below (Aim for at least one of each tense):</strong></p>
+                        <div class="notebook-line"></div>
+                        <div class="notebook-line"></div>
+                        <div class="notebook-line"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="no-print" id="main-footer">
+        <p>Interactive Grammar Lesson Systems &bull; Created for Upper Intermediate B2/C1 Classes</p>
+    </footer>
+
+    <!-- Web Audio API sound library and lesson logic -->
+    <script src="app.js"></script>
+</body>
+</html>

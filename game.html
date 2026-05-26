@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive retro Zelda-style RPG grammar mystery game. Play as a detective, interview suspects, write notes in your notebook, and deduce the killer using Past Perfect tenses.">
+    <title>The Case of Sterling Manor - Retro RPG Grammar Practice Game</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+    <!-- Main Game Container -->
+    <div class="game-container" id="main-game-box">
+        
+        <!-- Game HUD / Header (Semantic header) -->
+        <header class="game-header" id="hud-header">
+            <div class="game-title" id="hud-logo">Sterling Manor Mystery</div>
+            <div class="game-controls-help" id="hud-controls">
+                <span>Move: <span class="control-pill">WASD</span> / <span class="control-pill">Arrows</span></span>
+                <span>Talk: <span class="control-pill">Space</span></span>
+            </div>
+        </header>
+
+        <!-- Quick Menu Actions (Visible during gameplay) -->
+        <div class="quick-menu-container hidden" id="gameplay-menu">
+            <button class="btn-menu-action" id="btn-open-notebook" aria-label="Open Notebook">
+                📓 Notebook <span class="badge-count" id="notebook-badge-count">0/10</span>
+            </button>
+            <button class="btn-menu-action" id="btn-open-deduction" aria-label="Open Deduction Board">
+                📌 Solve Case
+            </button>
+        </div>
+
+        <!-- Floating Prompt Bubble above characters (managed by JS) -->
+        <div class="prompt-bubble hidden" id="interaction-prompt">Space to Talk</div>
+
+        <!-- Main Screen Deck -->
+        <div class="game-screens" id="screens-deck">
+            
+            <!-- Canvas Viewport -->
+            <canvas id="gameCanvas" width="800" height="608" aria-label="Game World Canvas showing Detective Sterling Manor"></canvas>
+
+            <!-- 1. TITLE SCREEN OVERLAY -->
+            <section class="screen-overlay" id="title-screen" role="region" aria-label="Game Title Screen">
+                <h1 class="retro-title">THE CASE OF<br>STERLING MANOR</h1>
+                <p class="retro-subtitle">A Narrative Past Grammar Detective Game</p>
+                <button class="btn-retro" id="btn-start-game">START INVESTIGATION</button>
+                
+                <div class="story-intro">
+                    <p><strong>The Incident:</strong> Lord Sterling was poisoned in his study at <strong>9:00 PM</strong> last night, and the family's priceless diamond was stolen. The killer slipped foxglove poison into his tea and escaped through the window.</p>
+                    <br>
+                    <p><strong>Your Goal:</strong> Move around the manor, interrogate the 5 suspects, and inspect the crime scene. You must record their alibis in your <strong>Notebook</strong> by typing out grammatically correct sentences using the <strong>Past Perfect Simple</strong> or <strong>Past Perfect Progressive</strong>. Once you have all the facts, solve the mystery on the <strong>Deduction Board</strong>!</p>
+                </div>
+            </section>
+
+            <!-- 2. RETRO DIALOGUE OVERLAY -->
+            <div class="dialogue-box hidden" id="dialogue-overlay" aria-live="polite">
+                <div class="dialogue-speaker" id="dialogue-speaker-name">Croft</div>
+                <div class="dialogue-text" id="dialogue-body-text">"I was polishing the silver, detective..."</div>
+                <div class="dialogue-next-indicator" id="dialogue-indicator">▼</div>
+            </div>
+
+            <!-- 3. DETECTIVE'S NOTEBOOK SCREEN OVERLAY -->
+            <section class="screen-overlay hidden" id="notebook-screen" role="dialog" aria-modal="true" aria-labelledby="notebook-header-title">
+                <div class="notebook-book">
+                    
+                    <!-- Left Page: Suspect Tabs -->
+                    <div class="notebook-page notebook-page-left">
+                        <header class="notebook-title">
+                            <span id="notebook-header-title">SUSPECT FILES</span>
+                        </header>
+                        <nav class="suspect-tabs" id="notebook-suspect-tabs" aria-label="Suspect File Selection">
+                            <!-- Populated dynamically via JS -->
+                        </nav>
+                        
+                        <div class="notebook-bottom-msg">
+                            Complete all files to unlock the <a id="link-to-deduction">Deduction Board</a>.
+                        </div>
+                    </div>
+
+                    <!-- Right Page: Dialogue Input & Interactive Verification -->
+                    <div class="notebook-page notebook-page-right" id="notebook-evidence-entry">
+                        <header class="notebook-title">
+                            <span>ALIBI TRANSCRIPT</span>
+                            <button class="notebook-close" id="btn-close-notebook" aria-label="Close Notebook">&times;</button>
+                        </header>
+                        
+                        <div class="clue-writing-area" id="notebook-writing-area">
+                            <!-- Suspect Header -->
+                            <div class="suspect-profile-header">
+                                <div class="suspect-profile-avatar" id="active-profile-avatar">🕰️</div>
+                                <div class="suspect-profile-name">
+                                    <h4 id="active-profile-name">Alistair Croft</h4>
+                                    <p id="active-profile-role">The Butler &bull; Employee</p>
+                                </div>
+                            </div>
+
+                            <!-- Clue 1 (Simple) -->
+                            <div class="clue-input-group" id="group-clue1">
+                                <p class="clue-prompt">Clue A: <span id="clue1-prompt-words">butler / serve / master's tea (completed action)</span></p>
+                                <p class="clue-hint-label">Form a Past Perfect Simple sentence (had + V3):</p>
+                                <textarea class="clue-textarea" id="textarea-clue1" placeholder="Type sentence here..." rows="2"></textarea>
+                                <span class="clue-error-msg" id="error-clue1">Grammar error message here.</span>
+                                <span class="clue-success-msg" id="success-clue1">✓ Verified in Notebook!</span>
+                                <button class="btn-check-sentence" id="btn-check-clue1">Check Note</button>
+                            </div>
+
+                            <!-- Clue 2 (Progressive) -->
+                            <div class="clue-input-group" id="group-clue2">
+                                <p class="clue-prompt">Clue B: <span id="clue2-prompt-words">butler / polish / silver tea set (continuous action)</span></p>
+                                <p class="clue-hint-label">Form a Past Perfect Progressive sentence (had + been + V-ing):</p>
+                                <textarea class="clue-textarea" id="textarea-clue2" placeholder="Type sentence here..." rows="2"></textarea>
+                                <span class="clue-error-msg" id="error-clue2">Grammar error message here.</span>
+                                <span class="clue-success-msg" id="success-clue2">✓ Verified in Notebook!</span>
+                                <button class="btn-check-sentence" id="btn-check-clue2">Check Note</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 4. DEDUCTION BLACKBOARD / CORKBOARD OVERLAY -->
+            <section class="screen-overlay hidden" id="deduction-screen" role="dialog" aria-modal="true" aria-labelledby="deduction-title-text">
+                <div class="corkboard">
+                    <header class="corkboard-header">
+                        <div class="corkboard-title" id="deduction-title-text">📌 INVESTIGATION BOARD</div>
+                        <button class="corkboard-close" id="btn-close-deduction" aria-label="Close Board">Return to Map</button>
+                    </header>
+
+                    <div class="corkboard-layout">
+                        <!-- Left Side: Logged Clues / Facts -->
+                        <div class="corkboard-evidence-log">
+                            <h4>VERIFIED NOTES</h4>
+                            <div id="corkboard-facts-list">
+                                <!-- Populated dynamically by JS -->
+                                <p style="font-size: 13px; color: #6b7280; font-style: italic;">No clues verified in your notebook yet. Talk to suspects and write down their alibis!</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Final Accusation Form -->
+                        <form class="corkboard-form" id="deduction-form" onsubmit="return false;">
+                            <div>
+                                <div class="form-group">
+                                    <label for="select-killer">1. Who is the Killer?</label>
+                                    <select class="form-select" id="select-killer" required>
+                                        <option value="" disabled selected>Select Suspect...</option>
+                                        <option value="butler">Alistair Croft (The Butler)</option>
+                                        <option value="cook">Pierre Dubois (The Cook)</option>
+                                        <option value="governess">Miss Higgins (The Governess)</option>
+                                        <option value="gardener">Arthur Fletcher (The Gardener)</option>
+                                        <option value="guest">Lady Beatrice (The Guest)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="select-motive">2. What was the Motive?</label>
+                                    <select class="form-select" id="select-motive" required>
+                                        <option value="" disabled selected>Select Motive...</option>
+                                        <option value="revenge">Revenge for being fired from service</option>
+                                        <option value="bankruptcy">She is bankrupt and wanted the Sterling Diamond</option>
+                                        <option value="inheritance">To inherit the Sterling Mansion immediately</option>
+                                        <option value="silence">To silence Lord Sterling from revealing secrets</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="select-evidence">3. What is the key Evidence?</label>
+                                    <select class="form-select" id="select-evidence" required>
+                                        <option value="" disabled selected>Select Primary Evidence...</option>
+                                        <option value="knives">The sharpened kitchen knives and food stains</option>
+                                        <option value="music">Classical music records found in the drawing room</option>
+                                        <option value="mud-key">Mud-splattered shoes and the stolen Greenhouse key</option>
+                                        <option value="tea">The tea set residues and sleeping guard</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-accuse" id="btn-submit-accusation">ACCUSE SUSPECT</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. END SCREEN (VICTORY / DEFEAT) OVERLAYS -->
+            <section class="screen-overlay end-screen hidden" id="end-screen" role="region" aria-label="Game Results Screen">
+                <h2 class="end-title" id="end-screen-title">CASE SOLVED!</h2>
+                <div class="end-message" id="end-screen-message">Victory description...</div>
+                <button class="btn-restart" id="btn-restart-game">PLAY AGAIN</button>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Main Game Script -->
+    <script src="game.js"></script>
+</body>
+</html>
